@@ -47,6 +47,6 @@ Language: ${f.language.value}
 
 ${f.message.value}`;
     window.location.href = `mailto:hello@silkroute-ai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Your email app should open with your message ready to send. If it doesn\'t, email us directly at hello@silkroute-ai.com.';
+    note.textContent = 'Message received. Meaning delivered. Now we just need to reply. (Your email app should open with your message ready to send. If it doesn\'t, email us at hello@silkroute-ai.com.)';
   });
 }
