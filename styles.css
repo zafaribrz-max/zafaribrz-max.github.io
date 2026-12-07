@@ -90,13 +90,13 @@ html{scroll-padding-top:84px}
 .glad{position:relative;display:inline-block;white-space:nowrap;font-family:"Lalezar","Vazirmatn",cursive;font-weight:400;color:var(--clay);margin-left:.15em}
 .glad svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em}
 .medallion{width:100%;max-width:420px;justify-self:end}
-.medallion .spin{transform-origin:200px 200px;animation:spin 90s linear infinite}
-.medallion .spin-rev{transform-origin:200px 200px;animation:spin 140s linear infinite reverse}
+.medallion .spin{transform-origin:200px 200px;animation:spin 28s linear infinite}
+.medallion .spin-rev{transform-origin:200px 200px;animation:spin 40s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .ticker{overflow:hidden;white-space:nowrap;background:var(--ink);color:#f4fbfa}
-.ticker div{display:inline-block;padding:16px 0;animation:tick 40s linear infinite;font-family:"Reem Kufi","Vazirmatn",sans-serif;font-size:24px}
-.ticker span{margin:0 28px}
+.ticker div{display:inline-block;padding:16px 0;animation:tick 120s linear infinite;will-change:transform;font-family:"Reem Kufi","Vazirmatn",sans-serif;font-size:24px}
+.ticker span{margin:0 28px;unicode-bidi:isolate}
 .ticker b{color:var(--gold);font-weight:400}
 @keyframes tick{to{transform:translateX(-50%)}}
 
@@ -247,9 +247,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
   section.hero{padding-bottom:80px}
   section.page-head{padding:60px 0 100px}
 }
-@media (prefers-reduced-motion:reduce){
-  .medallion .spin,.medallion .spin-rev,.ticker div{animation:none}
-}
+
 
 /* ---------- Motion ---------- */
 /* Page-to-page: the header stays put, the old page lifts away, the new one rises in */
@@ -293,3 +291,10 @@ button.btn:disabled{opacity:.6;cursor:wait}
   .js .sec-title .glad path{animation:none;stroke-dashoffset:0}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* Header logo: outline and gold diamond revolve in opposite directions, faster on hover */
+.mark .m-out{transform-origin:16px 16px;animation:mark-spin 10s linear infinite}
+.mark .m-in{transform-origin:16px 16px;animation:mark-spin 6s linear infinite reverse}
+.brand:hover .mark .m-out{animation-duration:3s}
+.brand:hover .mark .m-in{animation-duration:2s}
+@keyframes mark-spin{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
