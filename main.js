@@ -21,32 +21,63 @@ if (dlg && openBtn) {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 }
 
-// Contact form: checks the fields, then opens the visitor's email app with the message filled in
+// Contact form: sends the message straight to the inbox through Web3Forms
 const form = document.getElementById('contactForm');
 if (form) {
   const note = document.getElementById('formNote');
-  form.addEventListener('submit', e => {
+  const btn = document.getElementById('sendBtn');
+  const ACCESS_KEY = '65ed5285-5fdb-4423-a7e2-ac114d2b2775';
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = form.elements;
-    const required = [f.name, f.email, f.message];
+    if (f.botcheck && f.botcheck.checked) return; // spam bot
+
     let ok = true;
-    required.forEach(el => {
+    [f.name, f.email, f.message].forEach(el => {
       const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
       el.classList.toggle('err', bad);
       if (bad) ok = false;
     });
-    if (!ok) { note.textContent = 'Please fill in your name, a valid email and your project details.'; return; }
+    if (!ok) { note.textContent = 'Please fill in your name, a valid email and your project details.'; note.className = 'form-note'; return; }
 
-    const subject = `Project inquiry: ${f.service.value} (${f.language.value})`;
-    const body =
-`Name: ${f.name.value}
-Email: ${f.email.value}
-Organization: ${f.org.value || '-'}
-Service: ${f.service.value}
-Language: ${f.language.value}
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    note.textContent = '';
 
-${f.message.value}`;
-    window.location.href = `mailto:hello@silkroute-ai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Message received. Meaning delivered. Now we just need to reply. (Your email app should open with your message ready to send. If it doesn\'t, email us at hello@silkroute-ai.com.)';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `New project inquiry: ${f.service.value} (${f.language.value})`,
+          from_name: 'Silkroute AI website',
+          name: f.name.value,
+          email: f.email.value,
+          replyto: f.email.value,
+          organization: f.org.value || '-',
+          service: f.service.value,
+          language: f.language.value,
+          message: f.message.value
+        })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'failed');
+      form.reset();
+      note.className = 'form-note sent';
+      note.textContent = 'Message received. Meaning delivered. Now we just need to reply.';
+      btn.textContent = 'Sent ✓';
+    } catch (err) {
+      note.className = 'form-note';
+      note.textContent = 'Something went wrong sending your message. Please email us directly at hello@silkroute-ai.com.';
+      btn.disabled = false;
+      btn.textContent = 'Send message →';
+    }
+  });
+
+  // let them send another message after editing
+  form.addEventListener('input', () => {
+    if (btn.textContent === 'Sent ✓') { btn.disabled = false; btn.textContent = 'Send message →'; }
   });
 }

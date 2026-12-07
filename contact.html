@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600&family=Lalezar&family=Cormorant+Garamond:ital,wght@1,500&family=Outfit:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1796608177">
 </head>
 <body>
 <header class="bar">
@@ -57,7 +57,9 @@
           <select id="language" name="language"><option>Persian / Farsi</option><option>Dari</option><option>Pashto</option><option>Multiple</option></select>
         </div>
         <div class="field"><label for="message">Project details</label><textarea id="message" name="message" rows="6" required placeholder="Type of work, volume, deadline, anything else we should know"></textarea></div>
-        <button class="btn solid" type="submit">Send message →</button>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid" type="submit" id="sendBtn">Send message →</button>
         <p class="form-note" id="formNote" role="status"></p>
       </form>
 
@@ -95,6 +97,6 @@
     <span>Salt Lake City, Utah · United States</span>
   </div>
 </footer>
-<script src="main.js"></script>
+<script src="main.js?v=1796608177"></script>
 </body>
 </html>

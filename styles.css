@@ -119,7 +119,7 @@ section.page-head{padding:80px 0 160px}
 .langs{width:100%;border-collapse:collapse}
 .langs td{padding:22px 0;border-top:1px solid var(--rule);vertical-align:middle}
 .langs tr:last-child td{border-bottom:1px solid var(--rule)}
-.langs .en{font-size:30px;width:38%}
+.langs .en{font-size:30px}
 .langs .sc{font-family:"Vazirmatn",sans-serif;font-size:28px;color:var(--indigo);width:32%}
 .langs .lv{text-align:right}
 .pill{display:inline-block;padding:5px 12px;border:1px solid var(--ink);border-radius:100px}
@@ -170,6 +170,11 @@ dialog#founder .close{position:absolute;top:14px;right:16px;background:none;bord
 .field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--clay)}
 .field .err{border-bottom-color:#b3261e}
 .form-note{flex:1 1 100%;color:var(--soft);font-size:15px;min-height:1.5em}
+.form-note.sent{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:24px;color:var(--clay)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+button.btn:disabled{opacity:.7;cursor:default}
+.form-note.ok{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:24px;color:var(--clay)}
+button.btn:disabled{opacity:.6;cursor:wait}
 .info{border:1px solid var(--ink);padding:32px;display:flex;flex-direction:column;gap:24px;background:#fff}
 .info .tag{margin-bottom:4px}
 .info p,.info address{color:var(--soft)}
