@@ -42,6 +42,48 @@ if (subLinks.length && 'IntersectionObserver' in window) {
 if (location.hash) markCurrent(location.hash.slice(1));
 window.addEventListener('hashchange', () => markCurrent(location.hash.slice(1)));
 
+// Motion: scroll reveals (both directions) and the route progress line
+(() => {
+  const groups = [
+    ['.hero-grid h1, .hero-grid .lead, .hero-grid .actions, .page-head h1, .page-head p', ''],
+    ['.hero-grid .sticker', 'rv-stamp'],
+    ['.hero-grid .medallion', 'rv-zoom'],
+    ['main .sec-title, main blockquote, .langs tr', 'rv-left'],
+    ['main .tag, main .lead-sm, main .note, .two > *, .point, .row, .step, .role, .faq details, .about > div > p, .info, .contact-grid form > *, .cta-band h2, .cta-band p, .cta-band .btn', '']
+  ];
+  const els = [];
+  groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach(el => {
+    if (el.classList.contains('rv') || el.closest('dialog')) return;
+    el.classList.add('rv'); if (kind) el.classList.add(kind); els.push(el);
+  }));
+  // stagger siblings that arrive together
+  const seen = new Map();
+  els.forEach(el => { const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1); el.style.setProperty('--d', (n % 5) * 90 + 'ms'); });
+  document.querySelectorAll('.hero-grid .medallion').forEach(m => m.style.setProperty('--d', '250ms'));
+
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); }
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const el = e.target;
+      if (e.isIntersecting && (e.intersectionRatio > 0.12 || e.intersectionRect.height > innerHeight * 0.3)) el.classList.add('in');
+      else if (!e.isIntersecting) { el.classList.remove('in'); el.classList.toggle('from-top', e.boundingClientRect.top < 0); }
+    }), { threshold: [0, 0.12, 0.3] });
+    els.forEach(el => io.observe(el));
+  }
+
+  const route = document.querySelector('.route');
+  if (route) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      route.style.setProperty('--p', max > 0 ? Math.min(1, Math.max(0, scrollY / max)).toFixed(4) : 0);
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update); update();
+  }
+})();
+
 // Current year in footer
 document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
 
