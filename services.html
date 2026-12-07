@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600&family=Lalezar&family=Cormorant+Garamond:ital,wght@1,500&family=Outfit:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1796608177">
+<link rel="stylesheet" href="styles.css?v=1796609620">
 </head>
 <body>
 <header class="bar">
@@ -22,9 +22,9 @@
     <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="mono">
       <a href="index.html">Home</a>
-      <a href="services.html" class="active" aria-current="page">Services</a>
-      <a href="about.html">About</a>
-      <a href="careers.html">Careers</a>
+      <div class="dd is-active"><a href="services.html" class="dd-top active" aria-current="page">Services</a><button class="dd-btn" type="button" aria-expanded="false" aria-label="Services sections"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu"><a href="services.html#ai" data-sec="ai"><b>AI Language Data</b><span>Annotation, evaluation and training data</span></a><a href="services.html#language" data-sec="language"><b>Translation & Interpretation</b><span>Medical, legal, documents and localization</span></a><a href="services.html#process" data-sec="process"><b>How it works</b><span>From scope to delivery in four steps</span></a><a href="services.html#languages" data-sec="languages"><b>Languages</b><span>Persian, Dari, Pashto and English</span></a><a href="services.html#faq" data-sec="faq"><b>Common questions</b><span>Pricing, NDAs, formats and more</span></a></div></div>
+      <div class="dd"><a href="about.html" class="dd-top">About</a><button class="dd-btn" type="button" aria-expanded="false" aria-label="About sections"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu"><a href="about.html#story" data-sec="story"><b>Our story</b><span>Why Silkroute exists</span></a><a href="about.html#values" data-sec="values"><b>What we stand for</b><span>Accuracy, respect and discretion</span></a><a href="about.html#founder" data-sec="founder"><b>Meet the founder</b><span>Behroz Zafari</span></a></div></div>
+      <div class="dd"><a href="careers.html" class="dd-top">Careers</a><button class="dd-btn" type="button" aria-expanded="false" aria-label="Careers sections"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-menu"><a href="careers.html#roles" data-sec="roles"><b>Open roles</b><span>Annotators, evaluators, translators, interpreters</span></a><a href="careers.html#apply" data-sec="apply"><b>How to apply</b><span>What to send and where</span></a></div></div>
       <a href="contact.html" class="nav-cta">Contact</a>
     </nav>
   </div>
@@ -71,7 +71,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="process" class="anchor">
     <div class="wrap">
       <h2 class="sec-title">How it works</h2>
       <div class="steps">
@@ -83,7 +83,7 @@
     </div>
   </section>
 
-  <section class="tint">
+  <section id="languages" class="anchor tint">
     <div class="wrap">
       <h2 class="sec-title">Languages</h2>
       <table class="langs">
@@ -96,7 +96,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="faq" class="anchor">
     <div class="wrap faq">
       <h2 class="sec-title">Common questions</h2>
       <details><summary>How is pricing set?</summary><p>Pricing depends on the type of work, the language, the volume and the deadline. AI data work is usually priced per item or per hour, and translation per word or per page. Send us the details and we'll give you a clear quote before any work begins.</p></details>
@@ -139,6 +139,6 @@
     <span>Salt Lake City, Utah · United States</span>
   </div>
 </footer>
-<script src="main.js?v=1796608177"></script>
+<script src="main.js?v=1796609620"></script>
 </body>
 </html>
