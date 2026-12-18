@@ -293,8 +293,4 @@ button.btn:disabled{opacity:.6;cursor:wait}
 }
 
 /* Header logo: outline and gold diamond revolve in opposite directions, faster on hover */
-.mark .m-out{transform-origin:16px 16px;animation:mark-spin 10s linear infinite}
-.mark .m-in{transform-origin:16px 16px;animation:mark-spin 6s linear infinite reverse}
-.brand:hover .mark .m-out{animation-duration:3s}
-.brand:hover .mark .m-in{animation-duration:2s}
 @keyframes mark-spin{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
